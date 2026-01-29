@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriConnect | Financial Education & Farm-to-City Marketplace</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --farmer-green: #4CAF50;
+            --vendor-blue: #2196F3;
+            --accent: #FFC107;
+            --dark: #2E7D32;
+            --light: #F1F8E9;
+            --text: #333333;
+            --gray: #757575;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo img {
+            height: 40px;
+            margin-right: 10px;
+        }
+        
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--farmer-green);
+        }
+        
+        .logo-text span {
+            color: var(--accent);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 20px;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: var(--farmer-green);
+        }
+        
+        .language-selector {
+            margin-left: 20px;
+            padding: 5px;
+            border-radius: 4px;
+            border: 1px solid #ddd;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .btn-primary {
+            background-color: var(--farmer-green);
+            color: white;
+            border: none;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--dark);
+        }
+        
+        .btn-outline {
+            border: 1px solid var(--farmer-green);
+            color: var(--farmer-green);
+            background: white;
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--light);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1586771107445-d3ca888129ce?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        
+        .user-type-btns {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        /* Features Section */
+        .section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-title h2 {
+            font-size: 2rem;
+            color: var(--farmer-green);
+            margin-bottom: 15px;
+        }
+        
+        .section-title p {
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .feature-card {
+            background: white;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--farmer-green);
+            margin-bottom: 20px;
+        }
+        
+        .feature-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+        
+        /* Financial Education Section */
+        .edu-section {
+            background-color: var(--light);
+        }
+        
+        .edu-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .edu-tab {
+            padding: 10px 20px;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            font-weight: 500;
+        }
+        
+        .edu-tab.active {
+            border-bottom: 3px solid var(--farmer-green);
+            color: var(--farmer-green);
+        }
+        
+        .edu-content {
+            display: none;
+        }
+        
+        .edu-content.active {
+            display: block;
+        }
+        
+        .edu-card {
+            background: white;
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+        }
+        
+        .edu-card h3 {
+            color: var(--farmer-green);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .edu-card h3 i {
+            margin-right: 10px;
+        }
+        
+        .video-thumbnail {
+            position: relative;
+            margin-bottom: 15px;
+        }
+        
+        .video-thumbnail img {
+            width: 100%;
+            border-radius: 6px;
+        }
+        
+        .play-btn {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: rgba(255,255,255,0.8);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--farmer-green);
+            font-size: 1.5rem;
+        }
+        
+        /* Marketplace Section */
+        .marketplace-section {
+            background-color: #f5f5f5;
+        }
+        
+        .marketplace-tabs {
+            display: flex;
+            margin-bottom: 30px;
+        }
+        
+        .marketplace-tab {
+            padding: 10px 20px;
+            cursor: pointer;
+            background-color: #eee;
+            border-radius: 6px 6px 0 0;
+            margin-right: 5px;
+        }
+        
+        .marketplace-tab.active {
+            background-color: white;
+            color: var(--farmer-green);
+            font-weight: 500;
+        }
+        
+        .marketplace-content {
+            background: white;
+            border-radius: 0 6px 6px 6px;
+            padding: 25px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+        }
+        
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .product-card {
+            border: 1px solid #eee;
+            border-radius: 6px;
+            overflow: hidden;
+            transition: transform 0.3s;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .product-img {
+            height: 180px;
+            overflow: hidden;
+        }
+        
+        .product-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+        
+        .product-card:hover .product-img img {
+            transform: scale(1.05);
+        }
+        
+        .product-info {
+            padding: 15px;
+        }
+        
+        .product-title {
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+        
+        .product-farmer {
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+        
+        .product-price {
+            font-weight: bold;
+            color: var(--farmer-green);
+            margin-bottom: 10px;
+        }
+        
+        .product-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            color: var(--gray);
+        }
+        
+        .product-rating {
+            color: var(--accent);
+        }
+        
+        /* How It Works Section */
+        .steps-section {
+            background-color: var(--light);
+        }
+        
+        .steps-container {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .step {
+            flex: 1;
+            min-width: 200px;
+            text-align: center;
+            padding: 0 15px;
+            margin-bottom: 30px;
+        }
+        
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background-color: var(--farmer-green);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 0 auto 15px;
+        }
+        
+        .step h3 {
+            margin-bottom: 10px;
+            color: var(--farmer-green);
+        }
+        
+        /* Testimonials */
+        .testimonials {
+            background-color: white;
+        }
+        
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .testimonial-card {
+            background: #f9f9f9;
+            border-radius: 8px;
+            padding: 25px;
+            position: relative;
+        }
+        
+        .testimonial-card::before {
+            content: '"';
+            font-size: 5rem;
+            color: rgba(76, 175, 80, 0.1);
+            position: absolute;
+            top: 10px;
+            left: 10px;
+        }
+        
+        .testimonial-content {
+            position: relative;
+            z-index: 1;
+            margin-bottom: 20px;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+        }
+        
+        .author-img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin-right: 15px;
+        }
+        
+        .author-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .author-info h4 {
+            margin-bottom: 5px;
+        }
+        
+        .author-info p {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 60px 0 20px;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-col h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-col h3::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 40px;
+            height: 2px;
+            background-color: var(--accent);
+        }
+        
+        .footer-col ul {
+            list-style: none;
+        }
+        
+        .footer-col ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-col ul li a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-col ul li a:hover {
+            color: var(--accent);
+        }
+        
+        .social-links {
+            display: flex;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            margin-right: 10px;
+            color: white;
+            transition: all 0.3s;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--accent);
+            color: var(--dark);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+        
+        /* Chatbot Button */
+        .chatbot-btn {
+            background-color: var(--farmer-green);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            font-size: 1.5rem;
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            z-index: 99;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+            }
+            
+            nav ul {
+                margin-top: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 5px 10px;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .user-type-btns {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .edu-tabs {
+                flex-wrap: wrap;
+            }
+            
+            .edu-tab {
+                margin-bottom: 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <img src="https://via.placeholder.com/40x40" alt="AgriConnect Logo">
+                <div class="logo-text">Agri<span>Connect</span></div>
+            </div>
+            
+            <nav>
+                <ul>
+                    <li><a href="#education">Financial Education</a></li>
+                    <li><a href="#marketplace">Marketplace</a></li>
+                    <li><a href="#how-it-works">How It Works</a></li>
+                    <li><a href="#testimonials">Success Stories</a></li>
+                    <select class="language-selector">
+                        <option value="en">English</option>
+                        <option value="hi">हिंदी</option>
+                        <option value="mr">मराठी</option>
+                        <option value="ta">தமிழ்</option>
+                        <option value="te">తెలుగు</option>
+                    </select>
+                </ul>
+            </nav>
+            
+            <div>
+                <a href="#" class="btn btn-outline">Login</a>
+                <a href="#" class="btn btn-primary">Register</a>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Empowering Rural Communities Through Financial Literacy & Direct Market Access</h1>
+            <p>Learn essential money management skills and connect directly with buyers to get fair prices for your produce</p>
+            
+            <div class="user-type-btns">
+                <a href="#" class="btn btn-primary" style="background-color: var(--farmer-green);">I'm a Farmer</a>
+                <a href="#" class="btn btn-primary" style="background-color: var(--vendor-blue);">I'm a Vendor</a>
+                <a href="#" class="btn btn-primary" style="background-color: var(--accent); color: #333;">I'm a Buyer</a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Features Section -->
+    <section class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Why Choose AgriConnect?</h2>
+                <p>We bridge the gap between rural producers and urban markets while building financial capabilities</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-rupee-sign"></i>
+                    </div>
+                    <h3>Financial Literacy</h3>
+                    <p>Simple lessons on savings, credit, and budgeting tailored for rural communities in local languages.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-store"></i>
+                    </div>
+                    <h3>Direct Marketplace</h3>
+                    <p>Connect directly with urban buyers, restaurants, and retailers without middlemen.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3>Mobile-Friendly</h3>
+                    <p>Accessible on basic smartphones with low data requirements.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-truck"></i>
+                    </div>
+                    <h3>Logistics Support</h3>
+                    <p>Affordable transportation solutions for your produce to reach buyers.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-hand-holding-usd"></i>
+                    </div>
+                    <h3>Fair Pricing</h3>
+                    <p>Transparent pricing based on real-time market demand.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Community Groups</h3>
+                    <p>Join local farmer groups for collective bargaining and knowledge sharing.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Financial Education Section -->
+    <section id="education" class="section edu-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Financial Education for Rural Communities</h2>
+                <p>Simple, practical lessons to help you manage money better</p>
+            </div>
+            
+            <div class="edu-tabs">
+                <div class="edu-tab active" onclick="openEduTab('farmers')">For Farmers</div>
+                <div class="edu-tab" onclick="openEduTab('vendors')">For Vendors</div>
+                <div class="edu-tab" onclick="openEduTab('wage')">For Wage Earners</div>
+            </div>
+            
+            <div id="farmers" class="edu-content active">
+                <div class="edu-card">
+                    <h3><i class="fas fa-seedling"></i> Budgeting for Crop Cycles</h3>
+                    <div class="video-thumbnail">
+                        <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Budgeting for Farmers">
+                        <div class="play-btn">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                    <p>Learn how to plan your expenses across planting, growing, and harvesting seasons to avoid cash crunches.</p>
+                    <a href="#" class="btn btn-outline" style="margin-top: 10px;">View Lesson</a>
+                </div>
+                
+                <div class="edu-card">
+                    <h3><i class="fas fa-piggy-bank"></i> Saving for Off-Seasons</h3>
+                    <p>Simple strategies to save money during harvest to cover expenses during lean periods.</p>
+                    <ul style="margin-top: 10px; padding-left: 20px;">
+                        <li>Setting aside a portion of each sale</li>
+                        <li>Community savings groups</li>
+                        <li>Low-risk investment options</li>
+                    </ul>
+                    <a href="#" class="btn btn-outline" style="margin-top: 10px;">Read More</a>
+                </div>
+                
+                <div class="edu-card">
+                    <h3><i class="fas fa-hand-holding-water"></i> Managing Agricultural Loans</h3>
+                    <p>Understand different loan options, interest rates, and repayment strategies tailored for farmers.</p>
+                    <a href="#" class="btn btn-outline" style="margin-top: 10px;">Learn About Loans</a>
+                </div>
+            </div>
+            
+            <div id="vendors" class="edu-content">
+                <div class="edu-card">
+                    <h3><i class="fas fa-calculator"></i> Daily Expense Tracking</h3>
+                    <p>Simple methods to track your daily business expenses and income using just a notebook.</p>
+                    <a href="#" class="btn btn-outline" style="margin-top: 10px;">View Methods</a>
+                </div>
+                
+                <div class="edu-card">
+                    <h3><i class="fas fa-boxes"></i> Inventory Management</h3>
+                    <p>Learn how to manage your stock to reduce waste and maximize profits.</p>
+                    <a href="#" class="btn btn-outline" style="margin-top: 10px;">Read Guide</a>
+                </div>
+            </div>
+            
+            <div id="wage" class="edu-content">
+                <div class="edu-card">
+                    <h3><i class="fas fa-wallet"></i> Stretching Daily Wages</h3>
+                    <p>Practical tips to make your daily earnings last longer and cover essential needs.</p>
+                    <a href="#" class="btn btn-outline" style="margin-top: 10px;">View Tips</a>
+                </div>
+                
+                <div class="edu-card">
+                    <h3><i class="fas fa-shield-alt"></i> Emergency Funds</h3>
+                    <p>How to build small safety nets even with irregular income.</p>
+                    <a href="#" class="btn btn-outline" style="margin-top: 10px;">Learn How</a>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 30px;">
+                <a href="#" class="btn btn-primary">View All Financial Lessons</a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Marketplace Section -->
+    <section id="marketplace" class="section marketplace-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Direct Farm-to-Buyer Marketplace</h2>
+                <p>Get better prices by connecting directly with urban buyers</p>
+            </div>
+            
+            <div class="marketplace-tabs">
+                <div class="marketplace-tab active">Fresh Produce</div>
+                <div class="marketplace-tab">Grains & Pulses</div>
+                <div class="marketplace-tab">Dairy & Eggs</div>
+                <div class="marketplace-tab">Processed Foods</div>
+            </div>
+            
+            <div class="marketplace-content">
+                <div class="product-grid">
+                    <div class="product-card">
+                        <div class="product-img">
+                            <img src="https://images.unsplash.com/photo-1603569283847-aa295f0d016a?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Organic Tomatoes">
+                        </div>
+                        <div class="product-info">
+                            <div class="product-title">Organic Tomatoes</div>
+                            <div class="product-farmer">From: Rajesh's Farm, Nashik</div>
+                            <div class="product-price">₹45/kg</div>
+                            <div class="product-meta">
+                                <div>Min. order: 10kg</div>
+                                <div class="product-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="product-card">
+                        <div class="product-img">
+                            <img src="https://images.unsplash.com/photo-1601493700631-2b16ec4b4716?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Fresh Potatoes">
+                        </div>
+                        <div class="product-info">
+                            <div class="product-title">Fresh Potatoes</div>
+                            <div class="product-farmer">From: Women's Co-op, Bengaluru</div>
+                            <div class="product-price">₹28/kg</div>
+                            <div class="product-meta">
+                                <div>Min. order: 25kg</div>
+                                <div class="product-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="product-card">
+                        <div class="product-img">
+                            <img src="https://images.unsplash.com/photo-1601493700631-2b16ec4b4716?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Organic Bananas">
+                        </div>
+                        <div class="product-info">
+                            <div class="product-title">Organic Bananas</div>
+                            <div class="product-farmer">From: Suresh Farms, Kerala</div>
+                            <div class="product-price">₹60/dozen</div>
+                            <div class="product-meta">
+                                <div>Min. order: 5 dozen</div>
+                                <div class="product-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="product-card">
+                        <div class="product-img">
+                            <img src="https://images.unsplash.com/photo-1594282486555-88a48f5dbe09?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Fresh Spinach">
+                        </div>
+                        <div class="product-info">
+                            <div class="product-title">Fresh Spinach</div>
+                            <div class="product-farmer">From: Green Valley Farms, Pune</div>
+                            <div class="product-price">₹35/bunch</div>
+                            <div class="product-meta">
+                                <div>Min. order: 20 bunches</div>
+                                <div class="product-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="text-align: center; margin-top: 30px;">
+                    <a href="#" class="btn btn-primary">Browse All Products</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="section steps-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>How AgriConnect Works</h2>
+                <p>Simple steps to financial empowerment and better market access</p>
+            </div>
+            
+            <div class="steps-container">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Register Your Profile</h3>
+                    <p>Sign up as a farmer, vendor, or buyer with basic details</p>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Complete Financial Basics</h3>
+                    <p>Take our simple financial literacy modules</p>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>List Your Products</h3>
+                    <p>Farmers can list their produce with quality details</p>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>Connect & Transact</h3>
+                    <p>Buyers can browse and place orders directly</p>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">5</div>
+                    <h3>Grow Together</h3>
+                    <p>Build long-term relationships with fair pricing</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="section testimonials">
+        <div class="container">
+            <div class="section-title">
+                <h2>Success Stories</h2>
+                <p>Hear from farmers and vendors who transformed their businesses</p>
+            </div>
+            
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        "After learning budgeting through AgriConnect, I saved enough to buy better seeds. My yield increased by 30% and I got better prices by selling directly to hotels in the city."
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-img">
+                            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Rajiv Kumar">
+                        </div>
+                        <div class="author-info">
+                            <h4>Rajiv Kumar</h4>
+                            <p>Small Farmer, Bihar</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        "The financial lessons helped me understand how to manage my vegetable stall's daily cash flow. Now I save regularly and even got a small loan to expand my business."
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-img">
+                            <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Sunita Devi">
+                        </div>
+                        <div class="author-info">
+                            <h4>Sunita Devi</h4>
+                            <p>Vegetable Vendor, UP</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        "As a restaurant owner, I love getting fresh produce directly from farmers at fair prices. The quality is better and I'm happy to support rural communities directly."
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-img">
+                            <img src="https://randomuser.me/api/portraits/men/67.jpg" alt="Arun Khanna">
+                        </div>
+                        <div class="author-info">
+                            <h4>Arun Khanna</h4>
+                            <p>Restaurant Owner, Delhi</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Call to Action -->
+    <section class="section" style="background-color: var(--farmer-green); color: white; text-align: center;">
+        <div class="container">
+            <h2 style="margin-bottom: 20px;">Ready to Transform Your Financial Future?</h2>
+            <p style="max-width: 700px; margin: 0 auto 30px;">Join thousands of farmers and vendors who are getting better prices and managing their money smarter.</p>
+            <a href="#" class="btn" style="background-color: white; color: var(--dark);">Register Now</a>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>AgriConnect</h3>
+                    <p>Bridging rural producers with urban markets through technology and education.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>For Farmers</h3>
+                    <ul>
+                        <li><a href="#">How to Register</a></li>
+                        <li><a href="#">Selling Guidelines</a></li>
+                        <li><a href="#">Financial Lessons</a></li>
+                        <li><a href="#">Transport Help</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>For Buyers</h3>
+                    <ul>
+                        <li><a href="#">Browse Products</a></li>
+                        <li><a href="#">Quality Standards</a></li>
+                        <li><a href="#">Bulk Orders</a></li>
+                        <li><a href="#">Delivery Options</a></li>
+                    </ul>
+                </div>
+                
+                <
